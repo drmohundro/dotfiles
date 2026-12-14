@@ -129,12 +129,11 @@ end
 
 -- AeroSpace owns which screen a window's workspace is on and reverts direct moves,
 -- so screen changes go through it. Falls back to a plain move if it isn't running.
+-- --focus-follows-window keeps AeroSpace from refocusing a window on the source monitor.
 local AEROSPACE = "/opt/homebrew/bin/aerospace"
 local function moveToMonitor(window, args, fallback)
-  local _, ok = hs.execute(AEROSPACE .. " move-node-to-monitor --window-id " .. window:id() .. " " .. args)
-  if ok then
-    window:focus()
-  elseif fallback then
+  local _, ok = hs.execute(AEROSPACE .. " move-node-to-monitor --focus-follows-window --window-id " .. window:id() .. " " .. args)
+  if not ok and fallback then
     fallback()
   end
 end
